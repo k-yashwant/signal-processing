@@ -1,0 +1,7 @@
+check,observed,status
+Label-rank validity (Paper Table 3): Ours > Random > Reverse on ECC & EMC,EMC: 0.7352 > 0.5253 > 0.2247 | ECC: 0.8981 > 0.8421 > 0.7394,PASS
+Order-aware training (CE + 1.0*ListMLE) improves EMC over CE baseline,ΔEMC=+0.0547 (better),PASS
+Graceful degradation: CE+1.0*ListMLE keeps higher EMC than CE under LPF/decimation (>=3/6 conditions),5/6 conditions significantly better,PASS
+FixMatch + EMC beats 5% Supervised-Only baseline (ACC),ΔACC=+0.0441 (better),PASS
+FixMatch + EMC beats FixMatch fixed tau=0.95 (ACC or EMC),"ΔACC=-0.0028 (n.s.), ΔEMC=+0.0069 (n.s.)",FAIL
+Metric validity: EMC explains cross-regime error fraction (R² > 0.90) & robust across W (min ρ > 0.85),"R²=0.949, min ρ=0.666",FAIL

@@ -1,0 +1,5 @@
+check,observed,status
+Parseval's theorem holds to float64 precision (< 1e-10),"ortho=0.00e+00, raw=0.00e+00",PASS
+Convolution theorem holds to float64 precision (< 1e-10),8.71e-14,PASS
+Phase alone carries real info (> majority class + 0.15) yet Mag beats Phase,Phase=0.6757 vs Maj=0.1679; Mag−Phase=+0.1698 (better),PASS
+Retraining rescues 2x anti-aliased multi-looking over test_only,retrain=0.8292 vs test_only=0.6217 (Δ=+0.2075),PASS
