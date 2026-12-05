@@ -1,6 +1,6 @@
 # Complex SAR Classification: Signal Processing & Scattering-Aware Evaluation (`ECC` / `EMC`)
 
-This folder contains the three standalone experiment pipelines (written in `# %%` cell format) for Sentinel-1 complex SAR land-cover classification (`S1SLC_CVDL`, 7 classes: `AG, FR, HD, HR, LD, IR, WR`), signal-processing operator verification, and scattering-aware evaluation (`ECC` / `EMC` adapted from Zhao et al., NeurIPS 2024).
+This repository (`signal-processing`) contains the three standalone experiment pipelines (written in `# %%` percent-script format) for Sentinel-1 complex SAR land-cover classification (`S1SLC_CVDL`, 7 classes: `AG, FR, HD, HR, LD, IR, WR`), signal-processing operator verification, and scattering-aware evaluation (`ECC` / `EMC` adapted from Zhao et al., NeurIPS 2024).
 
 > **Note:** Unexecuted `.ipynb` files are omitted here; the `.py` files are the clean source of truth, and executed `.ipynb` notebooks with saved cell outputs can be added after running.
 
@@ -16,69 +16,18 @@ This folder contains the three standalone experiment pipelines (written in `# %%
 
 ## Converting `.py` to `.ipynb`
 
-### Option 1: Using `jupytext` (recommended)
+Run from inside `signal-processing/`:
 
 ```bash
 pip install jupytext
 jupytext --to notebook sar_sp_part1_spectral.py sar_sp_part2_operators.py sar_sp_part3_human_err.py
 ```
 
-### Option 2: Built-in Python (no extra packages)
-
-Run from inside `final/`:
-
-```bash
-python3 - <<'EOF'
-import glob, json
-
-for py_path in sorted(glob.glob("sar_sp_part*.py")):
-    cells, cur_type, cur_lines = [], None, []
-
-    def flush():
-        if cur_type is None:
-            return
-        src = "\n".join(cur_lines).rstrip()
-        lines = [l + "\n" for l in src.splitlines()]
-        if lines:
-            lines[-1] = lines[-1].rstrip("\n")
-        if cur_type == "markdown":
-            cells.append({"cell_type": "markdown", "metadata": {}, "source": lines})
-        else:
-            cells.append({"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [], "source": lines})
-
-    with open(py_path) as f:
-        for line in f.read().splitlines():
-            if line.strip() == "# %% [markdown]":
-                flush(); cur_type, cur_lines = "markdown", []
-            elif line.strip() == "# %%":
-                flush(); cur_type, cur_lines = "code", []
-            elif cur_type is not None:
-                cur_lines.append((line[2:] if line.startswith("# ") else ("" if line == "#" else line)) if cur_type == "markdown" else line)
-    flush()
-
-    nb = {
-        "cells": cells,
-        "metadata": {
-            "accelerator": "GPU",
-            "colab": {"provenance": []},
-            "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
-            "language_info": {"name": "python"},
-        },
-        "nbformat": 4,
-        "nbformat_minor": 5,
-    }
-    nb_path = py_path[:-3] + ".ipynb"
-    with open(nb_path, "w") as f:
-        json.dump(nb, f, indent=1)
-    print("Wrote", nb_path)
-EOF
-```
-
 ---
 
 ## Running in Google Colab
 
-1. Convert the `.py` files to `.ipynb` using either option above and upload them to Google Colab (**Runtime -> Change runtime type -> T4 GPU**).
+1. Convert the `.py` files to `.ipynb` using `jupytext` above and upload them to Google Colab (**Runtime -> Change runtime type -> T4 GPU**).
 2. Click **Runtime -> Run all**. Each notebook automatically resolves the stratified `S1SLC_CVDL` dataset (`59,564` patches, `~4.77 GB`) by:
    - Checking `/content/sslc-cvdl` or `/content/drive/MyDrive/{sslc-cvdl,Stratifed,Stratified}`, or
    - Downloading automatically via `gdown` from the shared Google Drive folder (`1Ah8IkX6xQdkoegvtBJZ3uokgrndsE-gp`), with automatic fallback to `drive.mount("/content/drive")` if Drive rate-limits anonymous downloads.

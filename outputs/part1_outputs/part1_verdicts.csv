@@ -1,0 +1,4 @@
+check,observed,status
+Distribution shift dominates test-only drop (mean retrain − test_only ACC > 0.15),0.439,PASS
+Every single spectral ring carries class info above majority baseline after retrain,"min=0.7140, max=0.8188 (maj=0.1679)",PASS
+Gain matching alone does NOT cure test-only collapse (spectral shape matters),0.3178,INFO
