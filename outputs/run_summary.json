@@ -1,0 +1,22 @@
+{
+  "debug_mode": false,
+  "num_total": 276571,
+  "num_train": 193595,
+  "num_val": 41486,
+  "num_test": 41490,
+  "device": "cuda",
+  "outputs": [
+    "exp12_representations_subaperture.csv",
+    "exp3_freq_filtering.csv",
+    "exp4_sampling_aliasing.csv",
+    "exp7a_bandpass_sweep.csv",
+    "exp7b_seed_study.csv",
+    "exp7c_metric_redundancy.csv",
+    "exp7d_W_sensitivity_emc.csv",
+    "fig_W_cost_matrix.png",
+    "fig_bandpass_sweep.png",
+    "fig_freq_filtering_curves.png",
+    "fig_sampling_aliasing.png",
+    "fig_subaperture_spectra.png"
+  ]
+}

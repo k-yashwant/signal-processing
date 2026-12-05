@@ -1,0 +1,22 @@
+# OS & Editor
+.DS_Store
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+
+# Local caches & large archives
+_s1slc_cache/
+*.rar.download/
+*.rar
+*.zip
+
+# Redundant / scratch copies
+* copy.json
+* copy.ipynb
